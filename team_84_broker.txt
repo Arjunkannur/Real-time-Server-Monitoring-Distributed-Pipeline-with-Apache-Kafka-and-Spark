@@ -1,0 +1,24 @@
+broker setup commands:
+
+1) start zookeeper:-
+cd /opt/kafka
+bin/zookeeper-server-start.sh config/zookeeper.properties
+
+2) Start Kafka Broker:- (new terminal)
+nano config/server.properties
+
+3) Add:-
+listeners=PLAINTEXT://10.241.219.151:9092
+advertised.listeners=PLAINTEXT://10.241.219.151:9092
+
+4) Start broker:-
+bin/kafka-server-start.sh config/server.properties
+
+5) Create Topics:- (new terminal)
+bin/kafka-topics.sh --create --topic topic-cpu --bootstrap-server 10.241.219.151:9092 --partitions 1 --replication-factor 1
+
+bin/kafka-topics.sh --create --topic topic-mem --bootstrap-server 10.241.219.151:9092 --partitions 1 --replication-factor 1
+
+bin/kafka-topics.sh --create --topic topic-net --bootstrap-server 10.241.219.151:9092 --partitions 1 --replication-factor 1
+
+bin/kafka-topics.sh --create --topic topic-disk --bootstrap-server 10.241.219.151:9092 --partitions 1 --replication-factor 1
